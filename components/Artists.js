@@ -12,35 +12,35 @@ const artists = [
         name: 'IMAN',
         title: 'The Rising Star',
         description: 'A dynamic performer bringing fresh energy and captivating vocals to the Sri Lankan music scene.',
-        image: '/artists/iman.jpg',
+        image: '/artists/Iman.png',
     },
     {
         id: 2,
         name: 'UVINDU',
         title: 'The Melodic Voice',
         description: 'Known for his soulful interpretations and ability to connect with audiences through powerful performances.',
-        image: '/artists/uvindu.jpg',
+        image: '/artists/Uvindu.png',
     },
     {
         id: 3,
         name: 'MIHIRAN',
         title: 'The Showstopper',
         description: 'A charismatic artist who commands the stage with incredible presence and unforgettable musical moments.',
-        image: null, // No individual image yet
+        image: '/artists/Mihiran.png',
     },
     {
         id: 4,
         name: 'DHYAN',
         title: 'The Versatile Performer',
         description: 'Blending contemporary sounds with traditional influences to create a unique musical experience.',
-        image: '/artists/dhyan.jpg',
+        image: '/artists/Dhyan.png',
     },
     {
         id: 5,
         name: 'DILU',
         title: 'The Crowd Favorite',
         description: 'An energetic artist whose performances create an electric atmosphere that resonates with every audience.',
-        image: null, // No individual image yet
+        image: '/artists/Dilu.png',
     },
 ];
 
@@ -89,30 +89,43 @@ export default function Artists() {
                     </p>
                 </motion.div>
 
-                {/* Reveal Soon Teaser */}
+                {/* Artists Grid */}
                 <motion.div
-                    className={styles.revealSoonContainer}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
+                    className={styles.artistsGrid}
+                    variants={containerVariants}
+                    initial="hidden"
+                    animate={isInView ? "visible" : "hidden"}
                 >
-                    <div className={styles.revealSoonContent}>
-                        <div className={styles.mysteryIcon}>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                <circle cx="12" cy="8" r="5" />
-                                <path d="M20 21a8 8 0 0 0-16 0" />
-                                <circle cx="12" cy="8" r="2" opacity="0.5" />
-                            </svg>
-                            <div className={styles.mysteryGlow}></div>
-                        </div>
-                        <span className={styles.revealLabel}>Artists Lineup</span>
-                        <h3 className={styles.revealTitle}>Reveal Soon</h3>
-                        <p className={styles.revealDescription}>
-                            Stay tuned as we unveil an extraordinary lineup of talented artists
-                            who will take the stage at මේඝ වර්ෂා
-                        </p>
-                        <div className={styles.revealPulse}></div>
-                    </div>
+                    {artists.map((artist) => (
+                        <motion.div key={artist.id} className={styles.artistCard} variants={cardVariants}>
+                            <div className={styles.imageContainer}>
+                                {artist.image ? (
+                                    <Image
+                                        src={artist.image}
+                                        alt={artist.name}
+                                        fill
+                                        style={{ 
+                                            objectFit: 'cover', 
+                                            objectPosition: 'top center',
+                                            filter: 'saturate(0.5) contrast(1.1) brightness(0.9)', 
+                                            mixBlendMode: 'luminosity' 
+                                        }}
+                                    />
+                                ) : (
+                                    <div className={styles.placeholderImage}>
+                                        <span className={styles.placeholderText}>{artist.name.charAt(0)}</span>
+                                    </div>
+                                )}
+                                <div className={styles.imageOverlay}></div>
+                            </div>
+                            <div className={styles.cardContent}>
+                                <span className={styles.artistTitle}>{artist.title}</span>
+                                <h3 className={styles.artistName}>{artist.name}</h3>
+                                <p className={styles.artistBio}>{artist.description}</p>
+                            </div>
+                            <div className={styles.cardGlow}></div>
+                        </motion.div>
+                    ))}
                 </motion.div>
             </div>
         </section>

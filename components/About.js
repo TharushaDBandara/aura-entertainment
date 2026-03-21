@@ -102,8 +102,8 @@ export default function About() {
                             </div>
                             <h3>The Immersion</h3>
                             <p>
-                                Step out of the dry world and into the current. Whether you are floating in the &apos;Mist&apos; of the
-                                balcony or channeling the &apos;Moon&apos; at the stage front, you won&apos;t just hear the music—you will
+                                Step out of the dry world and into the current. Whether you are floating in the &apos;Cloud&apos; of the
+                                balcony or channeling the &apos;Lightning&apos; at the stage front, you won&apos;t just hear the music—you will
                                 feel the storm. Experience a night where the aura lingers long after the lights fade.
                             </p>
                         </div>

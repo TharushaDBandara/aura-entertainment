@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import ElementalNavbar from '@/components/ElementalNavbar';
 import ElementalHero from '@/components/ElementalHero';
+import Poster from '@/components/Poster';
 import About from '@/components/About';
 import Artists from '@/components/Artists';
 import Venue from '@/components/Venue';
@@ -31,6 +32,7 @@ export default function Home() {
         <ElementalNavbar />
         <main>
           <ElementalHero />
+          <Poster />
           <About />
           <Artists />
           <Venue />

@@ -1,0 +1,135 @@
+.posterSection {
+    padding: 6rem 0;
+    background: transparent;
+    position: relative;
+    z-index: 10;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.sectionLabel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-gold);
+}
+
+.labelLine {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold));
+}
+
+.labelLine:last-child {
+    background: linear-gradient(90deg, var(--color-gold), transparent);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #fff;
+}
+
+.goldText {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.imageContainer {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 50px rgba(0, 168, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.imageContainer:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 60px rgba(0, 168, 255, 0.2);
+}
+
+.glowEffect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 105%;
+    height: 105%;
+    background: radial-gradient(circle, rgba(0, 168, 255, 0.2) 0%, rgba(0, 168, 255, 0.05) 40%, transparent 70%);
+    filter: blur(30px);
+    z-index: -1;
+    pointer-events: none;
+    animation: pulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+}
+
+.posterWrapper {
+    position: relative;
+    width: 100%;
+    /* Keep the poster's actual aspect ratio (usually ~ 4:5 or 1:1.414). 
+       The provided image is around 3:4. Let's use 3/4.2 */
+    aspect-ratio: 3 / 3.7;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 2px solid rgba(0, 168, 255, 0.3);
+}
+
+.posterWrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+    pointer-events: none;
+}
+
+.posterImage {
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.imageContainer:hover .posterImage {
+    transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+    .posterSection {
+        padding: 4rem 0;
+    }
+    .imageContainer {
+        border-radius: 1rem;
+    }
+    .posterWrapper {
+        border-radius: 0.75rem;
+    }
+}

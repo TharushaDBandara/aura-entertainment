@@ -62,7 +62,7 @@
 
 .ticketsGrid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
     margin-bottom: 3rem;
     padding-top: 1.5rem;
@@ -95,11 +95,11 @@
 }
 
 /* ========================================
-   MIST THEME - Balcony (Light, Airy, Foggy)
+   CLOUD THEME - Balcony (Soft, Floating, White/Blue)
    Colors: #E3F2FD (Background), #154360 (Text), #A9CCE3 (Border)
    ======================================== */
 
-.ticketCard.mist {
+.ticketCard.cloud {
     --ticket-primary: #A9CCE3;
     --ticket-accent: #E3F2FD;
     --ticket-text: #154360;
@@ -110,11 +110,11 @@
             rgba(15, 21, 30, 0.9) 100%);
 }
 
-.ticketCard.mist::before {
+.ticketCard.cloud::before {
     background: linear-gradient(90deg, transparent, #A9CCE3, transparent);
 }
 
-.ticketCard.mist::after {
+.ticketCard.cloud::after {
     content: '';
     position: absolute;
     top: 0;
@@ -125,67 +125,142 @@
     pointer-events: none;
 }
 
-.ticketCard.mist:hover {
+.ticketCard.cloud:hover {
     border-color: #A9CCE3;
     box-shadow:
         0 20px 60px rgba(169, 204, 227, 0.2),
         0 0 40px rgba(227, 242, 253, 0.1);
 }
 
-.ticketCard.mist .tierName {
+.ticketCard.cloud .tierName {
     color: #E3F2FD;
 }
 
-.ticketCard.mist .currency,
-.ticketCard.mist .checkIcon {
+.ticketCard.cloud .currency,
+.ticketCard.cloud .checkIcon {
     color: #A9CCE3;
 }
 
-.ticketCard.mist .amount {
+.ticketCard.cloud .amount {
     background: linear-gradient(135deg, #A9CCE3 0%, #E3F2FD 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
-.ticketCard.mist .earlyBird {
+.ticketCard.cloud .earlyBird {
     background: rgba(169, 204, 227, 0.15);
     border: 1px solid rgba(169, 204, 227, 0.3);
 }
 
-.ticketCard.mist .earlyBirdPrice {
+.ticketCard.cloud .earlyBirdPrice {
     color: #A9CCE3;
 }
 
-.ticketCard.mist .buyBtn {
+.ticketCard.cloud .buyBtn {
     background: linear-gradient(135deg, #A9CCE3 0%, #E3F2FD 100%);
     color: #154360;
 }
 
-.ticketCard.mist .buyBtn:hover {
+.ticketCard.cloud .buyBtn:hover {
     box-shadow: 0 5px 30px rgba(169, 204, 227, 0.5);
 }
 
 /* ========================================
-   TIDE THEME - General ODC (Deep Ocean, Powerful)
-   Colors: #0B5345 (Teal BG), #48C9B0 (Turquoise Accent), #FFFFFF (Text)
+   WIND THEME - General (The Driving Force)
+   Colors: #7F8C8D (Grey BG), #A2D9CE (Mint Accent), #FFFFFF (Text)
    ======================================== */
 
-.ticketCard.tide {
-    --ticket-primary: #0B5345;
-    --ticket-accent: #48C9B0;
-    border-color: rgba(72, 201, 176, 0.5);
+.ticketCard.wind {
+    --ticket-primary: #A2D9CE;
+    --ticket-accent: #7F8C8D;
+    border-color: rgba(162, 217, 206, 0.4);
     background: linear-gradient(145deg,
-            rgba(11, 83, 69, 0.4) 0%,
-            rgba(72, 201, 176, 0.1) 40%,
+            rgba(127, 140, 141, 0.2) 0%,
+            rgba(162, 217, 206, 0.05) 50%,
             rgba(15, 21, 30, 0.95) 100%);
 }
 
-.ticketCard.tide::before {
-    background: linear-gradient(90deg, transparent, #48C9B0, transparent);
+.ticketCard.wind::before {
+    background: linear-gradient(90deg, transparent, #A2D9CE, transparent);
 }
 
-.ticketCard.tide::after {
+.ticketCard.wind::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(162, 217, 206, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.ticketCard.wind:hover {
+    border-color: #A2D9CE;
+    box-shadow:
+        0 20px 60px rgba(162, 217, 206, 0.15),
+        0 0 40px rgba(127, 140, 141, 0.2);
+}
+
+.ticketCard.wind .tierName {
+    color: #A2D9CE;
+}
+
+.ticketCard.wind .currency,
+.ticketCard.wind .checkIcon {
+    color: #A2D9CE;
+}
+
+.ticketCard.wind .amount {
+    background: linear-gradient(135deg, #A2D9CE 0%, #E8F8F5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.ticketCard.wind .earlyBird {
+    background: rgba(162, 217, 206, 0.15);
+    border: 1px solid rgba(162, 217, 206, 0.3);
+}
+
+.ticketCard.wind .earlyBirdPrice {
+    color: #A2D9CE;
+}
+
+.ticketCard.wind .buyBtn {
+    background: linear-gradient(135deg, #7F8C8D 0%, #A2D9CE 100%);
+    color: #154360;
+}
+
+.ticketCard.wind .buyBtn:hover {
+    box-shadow: 0 5px 30px rgba(162, 217, 206, 0.5);
+}
+
+/* ========================================
+   RAIN THEME - General ODC (The Pouring Storm)
+   Colors: #0B5345 (Teal BG), #48C9B0 (Turquoise Accent), #FFFFFF (Text)
+   ======================================== */
+
+.ticketCard.rain {
+    --ticket-primary: #0B5345;
+    --ticket-accent: #48C9B0;
+    border-color: rgba(72, 201, 176, 0.6);
+    background: linear-gradient(145deg,
+            rgba(11, 83, 69, 0.5) 0%,
+            rgba(72, 201, 176, 0.15) 40%,
+            rgba(15, 21, 30, 0.95) 100%);
+    box-shadow: 0 10px 30px rgba(11, 83, 69, 0.3);
+}
+
+.ticketCard.rain::before {
+    background: linear-gradient(90deg, transparent, #48C9B0, #ffffff, #48C9B0, transparent);
+    height: 4px;
+    opacity: 0.9;
+    box-shadow: 0 0 15px rgba(72, 201, 176, 0.6);
+}
+
+.ticketCard.rain::after {
     content: '';
     position: absolute;
     top: 0;
@@ -193,13 +268,13 @@
     right: 0;
     bottom: 0;
     background:
-        radial-gradient(ellipse at 30% 80%, rgba(72, 201, 176, 0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 70% 20%, rgba(11, 83, 69, 0.15) 0%, transparent 50%);
+        radial-gradient(ellipse at 30% 80%, rgba(72, 201, 176, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 20%, rgba(11, 83, 69, 0.25) 0%, transparent 50%);
     pointer-events: none;
-    animation: tideWave 8s ease-in-out infinite;
+    animation: rainFlow 8s ease-in-out infinite;
 }
 
-@keyframes tideWave {
+@keyframes rainFlow {
 
     0%,
     100% {
@@ -211,142 +286,146 @@
     }
 }
 
-.ticketCard.tide:hover {
+.ticketCard.rain:hover {
     border-color: #48C9B0;
     box-shadow:
-        0 20px 60px rgba(72, 201, 176, 0.25),
-        0 0 50px rgba(11, 83, 69, 0.3);
+        0 20px 60px rgba(72, 201, 176, 0.35),
+        0 0 50px rgba(11, 83, 69, 0.5);
+    transform: translateY(-8px) scale(1.02);
 }
 
-.ticketCard.tide .tierName {
+.ticketCard.rain .tierName {
+    color: #48C9B0;
+    text-shadow: 0 0 15px rgba(72, 201, 176, 0.4);
+}
+
+.ticketCard.rain .currency,
+.ticketCard.rain .checkIcon {
     color: #48C9B0;
 }
 
-.ticketCard.tide .currency,
-.ticketCard.tide .checkIcon {
-    color: #48C9B0;
-}
-
-.ticketCard.tide .amount {
+.ticketCard.rain .amount {
     background: linear-gradient(135deg, #0B5345 0%, #48C9B0 50%, #76D7C4 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
-.ticketCard.tide .earlyBird {
+.ticketCard.rain .earlyBird {
     background: rgba(72, 201, 176, 0.15);
     border: 1px solid rgba(72, 201, 176, 0.3);
 }
 
-.ticketCard.tide .earlyBirdPrice {
+.ticketCard.rain .earlyBirdPrice {
     color: #48C9B0;
 }
 
-.ticketCard.tide .buyBtn {
+.ticketCard.rain .buyBtn {
     background: linear-gradient(135deg, #0B5345 0%, #48C9B0 100%);
     color: #fff;
 }
 
-.ticketCard.tide .buyBtn:hover {
+.ticketCard.rain .buyBtn:hover {
     box-shadow: 0 5px 30px rgba(72, 201, 176, 0.5);
 }
 
 /* ========================================
-   MOON THEME - VIP (Spiritual, Silver, Glowing)
-   Colors: #2E4053 (Night Sky BG), #BDC3C7 (Silver), #A569BD (Spirit Purple Glow)
+   LIGHTNING THEME - VIP (High Voltage, Electric Gold)
+   Colors: #4A235A (Deep Purple BG), #F4D03F (Electric Gold), #FFFFFF (White Spark)
    ======================================== */
 
-.ticketCard.moon {
-    --ticket-primary: #BDC3C7;
-    --ticket-accent: #A569BD;
-    border-color: rgba(189, 195, 199, 0.5);
+.ticketCard.lightning {
+    --ticket-primary: #F4D03F;
+    --ticket-accent: #8E44AD;
+    border-color: rgba(244, 208, 63, 0.5);
     background: linear-gradient(145deg,
-            rgba(46, 64, 83, 0.5) 0%,
-            rgba(165, 105, 189, 0.08) 40%,
-            rgba(189, 195, 199, 0.05) 60%,
+            rgba(74, 35, 90, 0.6) 0%,
+            rgba(244, 208, 63, 0.05) 50%,
             rgba(15, 21, 30, 0.95) 100%);
 }
 
-.ticketCard.moon::before {
-    background: linear-gradient(90deg, transparent, #BDC3C7, #A569BD, #BDC3C7, transparent);
+.ticketCard.lightning::before {
+    background: linear-gradient(90deg, transparent, #F4D03F, #FFFFFF, #F4D03F, transparent);
     height: 5px;
-    opacity: 0.8;
+    opacity: 0.9;
+    box-shadow: 0 0 15px rgba(244, 208, 63, 0.5);
 }
 
-.ticketCard.moon::after {
+.ticketCard.lightning::after {
     content: '';
     position: absolute;
-    top: 20%;
+    top: 15%;
     right: 10%;
-    width: 80px;
-    height: 80px;
-    background: radial-gradient(circle, rgba(189, 195, 199, 0.3) 0%, rgba(165, 105, 189, 0.1) 50%, transparent 70%);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(244, 208, 63, 0.2) 0%, rgba(142, 68, 173, 0.1) 60%, transparent 80%);
     border-radius: 50%;
-    filter: blur(20px);
+    filter: blur(25px);
     pointer-events: none;
-    animation: moonGlow 4s ease-in-out infinite;
+    animation: lightningPulse 2s ease-in-out infinite;
 }
 
-@keyframes moonGlow {
+@keyframes lightningPulse {
 
     0%,
     100% {
-        opacity: 0.5;
+        opacity: 0.3;
         transform: scale(1);
     }
 
     50% {
-        opacity: 1;
+        opacity: 0.8;
         transform: scale(1.1);
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(244, 208, 63, 0.2) 60%, transparent 80%);
     }
 }
 
-.ticketCard.moon:hover {
-    border-color: #BDC3C7;
+.ticketCard.lightning:hover {
+    border-color: #F4D03F;
     box-shadow:
-        0 20px 60px rgba(189, 195, 199, 0.2),
-        0 0 60px rgba(165, 105, 189, 0.25),
-        0 0 100px rgba(165, 105, 189, 0.1);
+        0 20px 60px rgba(244, 208, 63, 0.15),
+        0 0 60px rgba(142, 68, 173, 0.2),
+        0 0 100px rgba(244, 208, 63, 0.1);
 }
 
-.ticketCard.moon .tierName {
-    color: #BDC3C7;
-    text-shadow: 0 0 20px rgba(165, 105, 189, 0.5);
+.ticketCard.lightning .tierName {
+    color: #F4D03F;
+    text-shadow: 0 0 20px rgba(244, 208, 63, 0.4);
 }
 
-.ticketCard.moon .currency,
-.ticketCard.moon .checkIcon {
-    color: #BDC3C7;
+.ticketCard.lightning .currency,
+.ticketCard.lightning .checkIcon {
+    color: #F4D03F;
 }
 
-.ticketCard.moon .amount {
-    background: linear-gradient(135deg, #2E4053 0%, #BDC3C7 40%, #A569BD 70%, #BDC3C7 100%);
+.ticketCard.lightning .amount {
+    background: linear-gradient(135deg, #F4D03F 0%, #FFFFFF 50%, #F4D03F 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-shadow: none;
+    text-shadow: 0 0 10px rgba(244, 208, 63, 0.3);
 }
 
-.ticketCard.moon .earlyBird {
-    background: rgba(165, 105, 189, 0.15);
-    border: 1px solid rgba(165, 105, 189, 0.3);
+.ticketCard.lightning .earlyBird {
+    background: rgba(244, 208, 63, 0.1);
+    border: 1px solid rgba(244, 208, 63, 0.3);
 }
 
-.ticketCard.moon .earlyBirdPrice {
-    color: #A569BD;
+.ticketCard.lightning .earlyBirdPrice {
+    color: #F4D03F;
 }
 
-.ticketCard.moon .buyBtn {
-    background: linear-gradient(135deg, #2E4053 0%, #BDC3C7 50%, #A569BD 100%);
+.ticketCard.lightning .buyBtn {
+    background: linear-gradient(135deg, #F4D03F 0%, #FFFFFF 50%, #F4D03F 100%);
     color: #0a0e14;
     font-weight: 700;
 }
 
-.ticketCard.moon .buyBtn:hover {
+.ticketCard.lightning .buyBtn:hover {
     box-shadow:
-        0 5px 30px rgba(189, 195, 199, 0.4),
-        0 0 40px rgba(165, 105, 189, 0.3);
+        0 5px 30px rgba(244, 208, 63, 0.4),
+        0 0 40px rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px) scale(1.02);
 }
 
 /* ========================================
@@ -672,9 +751,9 @@
    RESPONSIVE DESIGN
    ======================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
     .ticketsGrid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
     }
 

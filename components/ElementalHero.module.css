@@ -1,114 +1,234 @@
-/* Elemental Hero Styles */
+/* Elemental Hero Styles - Refactored for New Design */
+
 .hero {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    padding: 80px 2rem 2rem;
+    padding: 100px 2rem 2rem;
+    /* Reduced top padding for better fit */
     overflow: hidden;
 }
 
-.content {
-    text-align: center;
-    max-width: 1000px;
+.container {
     width: 100%;
+    max-width: 1400px;
+    position: relative;
     z-index: 10;
-    position: relative;
 }
 
-/* Title Section */
-.titleSection {
-    margin-bottom: 1.5rem;
-    position: relative;
-}
-
-/* Presenter Tag */
-.presenterTag {
-    display: flex;
+.heroGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
     align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 0.25rem;
+    width: 100%;
 }
 
-.presenterLine {
-    height: 1px;
-    width: 30px;
-    background: linear-gradient(90deg, transparent, rgba(0, 206, 209, 0.5), transparent);
+/* --- Left Column --- */
+.leftColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Enforcing Center Alignment */
+    text-align: center;
+    /* Enforcing Center Text */
+    color: #fff;
+    padding: 0 1rem;
+    /* Balanced padding */
+    width: 100%;
 }
 
 .presenterText {
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.25em;
-    color: rgba(0, 206, 209, 0.9);
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.8);
     font-weight: 500;
-}
-
-/* Main Row (Logo + Text) */
-.heroMainRow {
     display: flex;
-    align-items: center;
     justify-content: center;
-    gap: 1.5rem;
-    /* Tighter gap */
-    margin-bottom: 2.5rem;
-    width: 100%;
-    /* Removed heavy card background as per feedback */
 }
 
-.logoPart {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-}
-
-.heroLogo {
-    width: 280px;
-    height: auto;
-    object-fit: contain;
-    /* Clean shadow instead of blur */
-    filter: drop-shadow(0 0 20px rgba(0, 206, 209, 0.2));
-    animation: logoFloat 6s ease-in-out infinite;
-}
-
-.textPart {
-    text-align: left;
+.titleWrapper {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding-left: 1rem;
-    border-left: 1px solid rgba(0, 206, 209, 0.3);
-    /* Divider line */
-}
-
-.mainTitle {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 5vw, 5.5rem);
-    font-weight: 800;
-    line-height: 0.9;
-    /* Clean, high-contrast gradient */
-    background: linear-gradient(180deg, #FFFFFF 20%, #87CEEB 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin: 0;
-    /* Sharp drop shadow for readability */
-    filter: drop-shadow(0 4px 0px rgba(0, 0, 0, 0.5));
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative;
+    width: 100%;
 }
 
 .sinhalaTitle {
-    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    margin-top: 0.5rem;
+    font-size: clamp(3.5rem, 5.5vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+    color: #fff;
     font-family: 'Noto Sans Sinhala', sans-serif;
-    opacity: 0.9;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+    /* Subtle glow */
 }
 
-@keyframes logoFloat {
+.englishTitle {
+    font-family: 'Playfair Display', serif;
+    /* Using a serif for that elegant look */
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 400;
+    margin: 0.2rem 0 0 0;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.95);
+    text-transform: uppercase;
+}
+
+/* Info Boxes */
+.infoBoxes {
+    display: flex;
+    flex-direction: row;
+    /* Ensure row layout */
+    justify-content: center;
+    /* Center horizontally */
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    width: 100%;
+    flex-wrap: wrap;
+    /* Safe wrapping */
+}
+
+/* Old infoBox styles replaced below */
+
+.infoBox:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, rgba(40, 45, 60, 0.9) 0%, rgba(20, 25, 35, 1) 100%);
+}
+
+.infoIcon {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0.2rem;
+}
+
+.infoContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.infoLabel {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+}
+
+.infoValue {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+}
+
+/* Buttons */
+.actionButtons {
+    display: flex;
+    justify-content: center;
+    /* Center horizontally */
+    gap: 1.5rem;
+    align-items: center;
+    width: 100%;
+}
+
+.btnExplore {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #00BFFF;
+    /* Cyan/Blue solid fallback */
+    background: linear-gradient(90deg, #00C6FF 0%, #0072FF 100%);
+    color: #fff;
+    font-weight: 700;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+    border: none;
+}
+
+.btnExplore:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 114, 255, 0.5);
+}
+
+.btnTickets {
+    padding: 1rem 3rem;
+    background: rgba(15, 20, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 50px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    /* Match layout */
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.btnTickets:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #fff;
+    transform: translateY(-2px);
+}
+
+.arrow {
+    font-size: 1.1em;
+}
+
+/* --- Right Column --- */
+.rightColumn {
+    display: flex;
+    flex-direction: column;
+    /* Stack Logo and Badge vertically */
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 0 1rem;
+}
+
+.visualWrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.mainLogo {
+    width: 100%;
+    max-width: 650px;
+    /* Slightly larger for impact */
+    height: auto;
+    object-fit: contain;
+    /* Restoring high scale to crop SVG whitespace and bring visual edges closer */
+    transform: scale(1.45);
+    /* Slight zoom, no vertical shift needed if centered */
+    filter: drop-shadow(0 0 40px rgba(0, 180, 255, 0.3));
+    animation: floatLogo 6s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
 
     0%,
     100% {
@@ -116,472 +236,234 @@
     }
 
     50% {
-        transform: translateY(-8px);
+        transform: translateY(-12px);
     }
 }
 
-/* Response adjustments for layout */
-@media (max-width: 900px) {
-    .heroMainRow {
-        flex-direction: column;
-        gap: 1.5rem;
-        text-align: center;
-    }
-
-    .textPart {
-        text-align: center;
-        align-items: center;
-        padding-left: 0;
-        border-left: none;
-        border-top: 1px solid rgba(0, 206, 209, 0.3);
-        padding-top: 1.5rem;
-    }
-
-    .heroLogo {
-        width: 220px;
-    }
-}
-
-/* Tags Row Container */
-.tagsRow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.5rem;
-}
-
-/* Concert Tag */
-.concertTag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: rgba(255, 0, 0, 0.1);
-    /* Subtle Red Background */
-    padding: 0.5rem 1.2rem;
-    border-radius: 2rem;
-    border: 1px solid rgba(255, 69, 0, 0.4);
-    font-size: 0.85rem;
-    letter-spacing: 0.05em;
-    color: #FFFAFA;
-    font-weight: 600;
-    backdrop-filter: blur(5px);
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.1);
-}
-
-.liveDot {
-    width: 8px;
-    height: 8px;
-    background: #FF0000;
-    border-radius: 50%;
-    box-shadow: 0 0 10px #FF0000;
-    animation: pulseRed 1.5s infinite;
-}
-
-@keyframes pulseRed {
-    0% {
-        transform: scale(0.95);
-        opacity: 0.8;
-        box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
-    }
-
-    70% {
-        transform: scale(1);
-        opacity: 1;
-        box-shadow: 0 0 0 6px rgba(255, 0, 0, 0);
-    }
-
-    100% {
-        transform: scale(0.95);
-        opacity: 0.8;
-        box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
-    }
-}
-
-/* Element Badge - Modern */
-.elementBadge {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 1rem;
-    background: rgba(0, 10, 20, 0.6);
-    border: 1px solid rgba(0, 206, 209, 0.3);
-    border-radius: 50px;
-    overflow: hidden;
-    backdrop-filter: blur(5px);
-}
-
-.badgeGlow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(90deg, transparent, rgba(0, 206, 209, 0.15), transparent);
-    transform: skewX(-20deg) translateX(-150%);
-    animation: glowSlide 4s infinite;
-}
-
-@keyframes glowSlide {
-    0% {
-        transform: skewX(-20deg) translateX(-150%);
-    }
-
-    20% {
-        transform: skewX(-20deg) translateX(150%);
-    }
-
-    100% {
-        transform: skewX(-20deg) translateX(150%);
-    }
-}
-
-.badgeIcon {
-    display: flex;
-    align-items: center;
-    color: #00CED1;
-    filter: drop-shadow(0 0 5px rgba(0, 206, 209, 0.6));
-    transform: scale(0.9);
-}
-
-.badgeText {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #00CED1;
-    font-weight: 700;
-    text-shadow: 0 0 10px rgba(0, 206, 209, 0.4);
-}
-
-/* Info Grid - Bento Style */
-.infoGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin: 0 auto 2.5rem;
-    max-width: 800px;
-}
-
-.infoBox {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 1rem;
-    padding: 1rem 1.5rem;
+.liveBadgeWrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
+    gap: 0.4rem;
+    /* Tighter tagline spacing */
+    margin-top: 3rem;
+    /* Adjusted for the scaled-up logo */
     position: relative;
-    overflow: hidden;
+    z-index: 5;
+    /* Ensure badge sits above any logo overlap if needed */
+    width: 100%;
+}
+
+.liveBadge {
+    background: linear-gradient(180deg, rgba(30, 30, 30, 0.9) 0%, rgba(5, 5, 5, 1) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px);
+    padding: 1rem 5rem;
+    border-radius: 16px;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: 0.05em;
+    min-width: 300px;
+}
+
+.feelingText {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.05em;
+    text-align: center;
+    font-weight: 400;
+}
+
+/* Updated Glossy Info Cards */
+/* Updated Liquid Glass Info Cards */
+.infoBox {
+    width: 150px;
+    height: 100px;
+    /* Liquid glass effect: stronger gradients and blur */
+    background: radial-gradient(120% 120% at 50% 0%, rgba(255, 255, 255, 0.15) 0%, rgba(20, 20, 20, 0.6) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    /* Softer bottom */
+    border-radius: 20px;
+    /* Rounder corners */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow:
+        0 10px 40px -10px rgba(0, 0, 0, 0.5),
+        /* Deep shadow */
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        /* Top highlight */
+        inset 0 -10px 20px -5px rgba(0, 0, 0, 0.3);
+    /* Bottom depth */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.3s ease;
 }
 
 .infoBox:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(0, 206, 209, 0.3);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+    background: radial-gradient(120% 120% at 50% 0%, rgba(255, 255, 255, 0.2) 0%, rgba(30, 30, 30, 0.7) 100%);
+    box-shadow:
+        0 20px 50px -10px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    /* Brighter highlight */
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
-.infoBox::before {
-    content: '';
+.infoIcon {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 12px;
+    left: 15px;
+    color: #fff;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    opacity: 0.9;
+}
+
+/* ... skipped .infoContent, .infoLabel ... */
+
+/* Button styles remain ... */
+
+
+/* ... in right column area ... */
+
+.liveBadgeWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    /* Significantly reduced to bring closer to logo */
     width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at center, rgba(0, 206, 209, 0.1), transparent 70%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
 }
 
-.infoBox:hover::before {
-    opacity: 1;
-}
-
-.boxIcon {
-    margin-bottom: 0.25rem;
-    color: rgba(255, 255, 255, 0.8);
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.boxIcon svg {
-    width: 20px;
-    height: 20px;
-}
-
-.infoBox:hover .boxIcon {
-    transform: scale(1.1);
-    color: #fff;
-}
-
-.boxContent {
+.infoContent {
+    margin-top: 10px;
+    /* Push content down slightly to clear icon space visually */
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0.2rem;
 }
 
-.boxLabel {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.5);
-    margin-bottom: 0.1rem;
+.infoLabel {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    letter-spacing: 0.05em;
 }
 
-.boxValue {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #fff;
-    text-transform: capitalize;
-}
-
-/* CTA Buttons */
-.cta {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-}
-
-.ctaPrimary {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    padding: 0.8rem 2rem;
-    background: linear-gradient(135deg, #00CED1 0%, #1E90FF 100%);
-    border-radius: 3rem;
-    color: #050810;
+.infoValue {
+    font-size: 0.85rem;
     font-weight: 700;
-    text-decoration: none;
-    overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    box-shadow: 0 0 30px rgba(0, 206, 209, 0.3);
-}
-
-.ctaPrimary:hover {
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 10px 30px rgba(0, 206, 209, 0.4);
-}
-
-.ctaGlow {
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 60%);
-    opacity: 0;
-    transform: scale(0.5);
-    transition: all 0.5s ease;
-}
-
-.ctaPrimary:hover .ctaGlow {
-    opacity: 0.3;
-    transform: scale(1);
-}
-
-.ctaContent {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.85rem;
-}
-
-.arrowIcon {
-    transition: transform 0.3s ease;
-    display: flex;
-    align-items: center;
-}
-
-.arrowIcon svg {
-    width: 16px;
-    height: 16px;
-}
-
-.ctaPrimary:hover .arrowIcon {
-    transform: translateX(3px);
-}
-
-.ctaSecondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.8rem 2rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 3rem;
     color: #fff;
-    font-weight: 600;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.85rem;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
 }
 
-.ctaSecondary:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: #fff;
-    transform: translateY(-2px);
-}
 
-.playIcon {
-    display: flex;
-    align-items: center;
-    color: #00CED1;
-}
-
-.playIcon svg {
-    width: 14px;
-    height: 14px;
-}
-
-/* Scroll Indicator */
-.scrollIndicator {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0.6;
-    transform: scale(0.9);
-}
-
-.scrollText {
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: rgba(255, 255, 255, 0.5);
-}
-
-.scrollLine {
-    width: 1px;
-    height: 40px;
-    background: linear-gradient(to bottom, rgba(0, 206, 209, 0.5), transparent);
-    position: relative;
-    border-radius: 1px;
-}
-
-.scrollKnob {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
-    background: #00CED1;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #00CED1;
-    animation: scrollDrop 2s infinite;
-}
-
-@keyframes scrollDrop {
-    0% {
-        top: 0;
-        opacity: 1;
+/* --- Responsive --- */
+@media (max-width: 1200px) {
+    .sinhalaTitle {
+        font-size: 4.5rem;
     }
 
-    80% {
-        top: 80%;
-        opacity: 0;
-    }
-
-    100% {
-        top: 0;
-        opacity: 0;
+    .englishTitle {
+        font-size: 2.2rem;
     }
 }
 
-/* Responsive & Compact Styles */
-@media (max-width: 900px) {
-    .infoGrid {
+@media (max-width: 968px) {
+    .hero {
+        padding-top: 100px;
+    }
+
+    .heroGrid {
         grid-template-columns: 1fr;
-        max-width: 400px;
-        gap: 0.75rem;
+        gap: 3rem;
+        text-align: center;
     }
 
-    .infoBox {
-        flex-direction: row;
-        padding: 1rem 1.5rem;
-        justify-content: flex-start;
-        gap: 1.5rem;
-    }
-
-    .boxContent {
-        align-items: flex-start;
-    }
-}
-
-@media (max-width: 600px) {
-    .hero {
-        padding: 100px 1rem 2rem;
-    }
-
-    .cta {
-        flex-direction: column;
+    .leftColumn {
         align-items: center;
-        gap: 0.75rem;
+        text-align: center;
+        padding-left: 0;
+        order: 1;
     }
 
-    .ctaPrimary,
-    .ctaSecondary {
-        width: 100%;
+    .presenterText {
+        padding-left: 0;
+    }
+
+    .rightColumn {
+        padding-right: 0;
+        order: 2;
+    }
+
+    .infoBoxes {
         justify-content: center;
-        max-width: 300px;
+        flex-wrap: wrap;
     }
 
-    .logoWrapper {
-        margin-bottom: 0.5rem;
+    .actionButtons {
+        justify-content: center;
     }
+
+    .mainLogo {
+        max-width: 100%;
+        /* Let wrapper control sizing */
+    }
+
+    /* Removed fixed .visualWrapper styles here as well */
 }
 
-/* Vertical Compact Mode for small screens/laptops */
-@media (max-height: 800px) {
-    .hero {
-        padding-top: 70px;
-        padding-bottom: 1rem;
+@media (max-width: 480px) {
+    .sinhalaTitle {
+        font-size: 3.5rem;
     }
 
-    .presenterTag {
-        margin-bottom: 0.25rem;
+    .englishTitle {
+        font-size: 1.5rem;
     }
 
-    .logoWrapper {
-        margin-bottom: 0;
-    }
-
-    .heroLogo {
-        max-width: 380px;
-    }
-
-    .tagsRow {
-        margin-bottom: 1rem;
-    }
-
-    .infoGrid {
-        margin-bottom: 1.5rem;
+    .infoBoxes {
+        gap: 1rem;
     }
 
     .infoBox {
-        padding: 0.75rem 1rem;
+        width: 100px;
+        height: 90px;
     }
 
-    .cta {
-        margin-bottom: 1rem;
+    .infoLabel {
+        font-size: 0.55rem;
     }
 
-    .scrollIndicator {
-        display: none;
+    .infoValue {
+        font-size: 0.75rem;
     }
+
+    .actionButtons {
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+    }
+
+    .btnExplore,
+    .btnTickets {
+        width: 100%;
+    }
+
+    .mainLogo {
+        max-width: 100%;
+        transform: scale(1.2);
+        /* Slightly less zoom on mobile to be safe */
+    }
+
+    /* Removed fixed .visualWrapper styles */
 }

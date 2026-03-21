@@ -9,56 +9,70 @@ import styles from './Tickets.module.css';
 const tickets = [
     {
         id: 1,
-        tier: 'Mist',
+        tier: 'Cloud',
         subtitle: 'Balcony',
-        price: '2,500',
-        earlyBird: '2,000',
-        theme: 'mist',
-        icon: '🌫️',
-        vibe: 'Light, airy, and high up. Like the fog in the Foggy Swamp or the mist at the poles.',
+        price: '2,000',
+        theme: 'cloud',
+        icon: '☁️',
+        vibe: 'Floating above the world. Soft, observing, and high in the sky.',
         features: [
             'Balcony seating',
-            'Elevated panoramic view',
-            'Ethereal atmosphere',
+            'Elevated aerial view',
+            'Soft atmosphere',
             'General access'
         ],
-        bestFor: 'Those who want to float above it all and take in the full visual experience.',
+        bestFor: 'Those who want to hover above the storm and watch the rain fall.',
         popular: false,
     },
     {
         id: 2,
-        tier: 'Tide',
-        subtitle: 'General ODC',
-        price: '3,500',
-        earlyBird: '3,000',
-        theme: 'tide',
-        icon: '🌊',
-        vibe: 'The relentless power of the ocean. This is the main body of water—deep, strong, and moving.',
+        tier: 'Wind',
+        subtitle: 'General',
+        price: '3,000',
+        theme: 'wind',
+        icon: '🌪️',
+        vibe: 'The driving force. Fast, sweeping, and energizing.',
         features: [
-            'Ground floor standing',
-            'Heart of the crowd',
-            'Feel the wave of energy',
-            'Maximum immersion'
+            'General admission',
+            'Heart of the arena',
+            'Flow with the crowd',
+            'Dynamic experience'
         ],
-        bestFor: 'Those who want to ride the wave and be swept up in the crowd\'s energy.',
+        bestFor: 'Those who want to be swept up in the motion of the night.',
         popular: true,
     },
     {
         id: 3,
-        tier: 'Moon',
-        subtitle: 'VIP - Stage Front',
-        price: '5,000',
-        earlyBird: '4,000',
-        theme: 'moon',
-        icon: '🌙',
-        vibe: 'The Moon is the original Waterbender. Spiritual, glowing, silver, and elite.',
+        tier: 'Lightning',
+        subtitle: 'Gold',
+        price: '4,500',
+        theme: 'lightning',
+        icon: '⚡',
+        vibe: 'The spark of the storm. Electrifying, intense, and striking at the center of it all.',
         features: [
-            'Front row access',
-            'Up-close artist view',
-            'Spirit-tier experience',
-            'Priority entry'
+            'Premium seating',
+            'Great stage view',
+            'High-voltage experience',
+            'Exclusive entry line'
         ],
-        bestFor: 'Those seeking the most spiritual, exclusive, and premium experience.',
+        bestFor: 'Those who need to feel the raw power and static energy.',
+        popular: false,
+    },
+    {
+        id: 4,
+        tier: 'Rain',
+        subtitle: 'VIP',
+        price: '6,000',
+        theme: 'rain',
+        icon: '🌧️',
+        vibe: 'The pouring storm. Deep, rhythmic, and surrounding. You are in the downpour.',
+        features: [
+            'Front stage access',
+            'Direct artist connection',
+            'Maximum immersion',
+            'Priority VIP entry'
+        ],
+        bestFor: 'Those who want to be soaked in sound and dance in the rain.',
         popular: false,
     },
 ];
@@ -134,10 +148,12 @@ export default function Tickets() {
                                         <span className={styles.currency}>Rs.</span>
                                         <span className={styles.amount}>{ticket.price}</span>
                                     </div>
-                                    <div className={styles.earlyBird}>
-                                        <span className={styles.earlyBirdLabel}>Early Bird</span>
-                                        <span className={styles.earlyBirdPrice}>Rs. {ticket.earlyBird}</span>
-                                    </div>
+                                    {ticket.earlyBird && (
+                                        <div className={styles.earlyBird}>
+                                            <span className={styles.earlyBirdLabel}>Early Bird</span>
+                                            <span className={styles.earlyBirdPrice}>Rs. {ticket.earlyBird}</span>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                             <p className={styles.vibeText}>{ticket.vibe}</p>
@@ -153,8 +169,8 @@ export default function Tickets() {
                                 <span className={styles.bestForLabel}>Best For:</span>
                                 <p>{ticket.bestFor}</p>
                             </div>
-                            <a href="#contact" className={styles.buyBtn}>
-                                Join Waitlist
+                            <a href="https://events.pickme.lk/app/305" target="_blank" rel="noopener noreferrer" className={styles.buyBtn}>
+                                Buy your Tickets
                             </a>
                         </motion.div>
                     ))}
@@ -184,7 +200,7 @@ export default function Tickets() {
                     transition={{ duration: 0.6, delay: 0.6 }}
                 >
                     <span className={styles.noticeIcon}>&#127903;</span>
-                    <p>Online ticket sales date will be announced soon. <strong>Stay tuned!</strong></p>
+                    <p>Tickets are now available online via PickMe Events. <strong>Get yours today!</strong></p>
                 </motion.div>
             </div>
 

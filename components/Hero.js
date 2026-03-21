@@ -152,7 +152,7 @@ export default function Hero() {
                                 </div>
                                 <div className={styles.teaserText}>
                                     <span className={styles.teaserLabel}>Date • Time • Venue</span>
-                                    <span className={styles.teaserValue}>Coming Soon</span>
+                                    <span className={styles.teaserValue}>March 20 • 7 PM • Sri Palee College Auditorium, Horana</span>
                                 </div>
                             </div>
                             <div className={styles.teaserGlow}></div>

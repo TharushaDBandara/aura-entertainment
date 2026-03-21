@@ -61,8 +61,8 @@ export default function Venue() {
                             </svg>
                             <div className={styles.venueGlow}></div>
                         </div>
-                        <span className={styles.venueLabel}>Venue</span>
-                        <span className={styles.venueValue}>Reveal Soon</span>
+                        <span className={styles.venueLabel}>Sri Palee College Auditorium</span>
+                        <span className={styles.venueValue}>Horana</span>
                     </motion.div>
                 </motion.div>
             </div>
